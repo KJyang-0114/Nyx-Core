@@ -494,7 +494,7 @@ def get_desired_size(screen_width_1, screen_height_1):
 def fetch_readme():  # 从github更新公告
     print("开始获取公告......")
     try:
-        readme_url = "https://api.github.com/repos/Passer1072/RookieAI_yolov8/readme"
+        readme_url = "https://api.github.com/repos/Passer1072/Nyx-Core_yolov8/readme"
         response = requests.get(readme_url, timeout=10)
         response_text = base64.b64decode(
             response.json()['content']).decode('utf-8')
@@ -519,7 +519,7 @@ def fetch_readme():  # 从github更新公告
 def fetch_readme_version_number():  # 从github更新公告
     print("开始获取版本号......")
     try:
-        readme_url = "https://api.github.com/repos/Passer1072/RookieAI_yolov8/readme"
+        readme_url = "https://api.github.com/repos/Passer1072/Nyx-Core_yolov8/readme"
         response = requests.get(readme_url, timeout=10)
         response_text = base64.b64decode(
             response.json()['content']).decode('utf-8')
@@ -610,7 +610,7 @@ def crawl_information_by_github():
 
 
 def open_web(event):
-    webbrowser.open('https://github.com/Passer1072/RookieAI_yolov8')  # 要跳转的网页
+    webbrowser.open('https://github.com/Passer1072/Nyx-Core_yolov8')  # 要跳转的网页
 
 
 def string_to_list(s: str) -> list:  # 忽略颜色保存样式格式化
@@ -1047,7 +1047,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     # 实例化 CTkTabview 对象
     tab_view = ctk.CTkTabview(root, width=320, height=500)
     # 创建选项卡
-    tab_view.add("基础设置")
+    tab_view.add("Nyx Core Settings (基礎設定)")
     tab_view.add("高级设置")
     tab_view.add("其他设置")
     tab_view.add("测试窗口")
@@ -1058,7 +1058,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     tab_view.grid(row=0, column=0, padx=(15, 0), pady=(0, 0))
 
     # 创建一个Frame来包含aimbot开关和其左边的显示瞄准范围
-    aimbot_draw_center_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    aimbot_draw_center_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     aimbot_draw_center_frame.grid(
         row=0, column=0, sticky='w', pady=5)  # 使用grid布局并靠左对齐
     # 创建一个名为 'Aimbot' 的复选框
@@ -1073,7 +1073,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     draw_center_check.grid(row=0, column=1)
 
     # 创建一个Frame来包含arduinoMode开关和其左边的显示瞄准范围
-    arduinoMode_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    arduinoMode_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     arduinoMode_frame.grid(row=1, column=0, sticky='w',
                            pady=5)  # 使用grid布局并靠左对齐
     # 创建一个名为 'Arduino Mode(未启用)' 的复选框
@@ -1085,7 +1085,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
 
     triggerType_var = tk.StringVar(value=triggerType)
     # 创建一个Frame来包含OptionMenu和其左边的Label
-    triggerType_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    triggerType_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     triggerType_frame.grid(row=2, column=0, sticky='w',
                            pady=5)  # 使用grid布局并靠左对齐
     # 添加一个Label
@@ -1098,7 +1098,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     triggerType_option.pack(side='left')  # 在Frame中靠左对齐
 
     # 创建新的Frame部件以容纳标签和OptionMenu
-    frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     frame.grid(row=3, column=0, sticky='w', pady=5)  # frame在root窗口中的位置
     # 创建一个标签文本并将其插入frame中
     lbl = ctk.CTkLabel(frame, text="当前热键为:")
@@ -1115,7 +1115,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     lockKey_menu.grid(row=0, column=1)  # OptionMenu在frame部件中的位置
 
     # 创建一个Frame来包含arduinoMode开关和其左边的显示瞄准范围
-    mouse_Side_Button_Witch_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    mouse_Side_Button_Witch_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     mouse_Side_Button_Witch_frame.grid(
         row=4, column=0, sticky='w', pady=5)  # 使用grid布局并靠左对齐
     # 创建一个名为 '鼠标侧键瞄准开关' 的复选框
@@ -1132,7 +1132,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     lockSpeed_variable.set(str(lockSpeed))
     # 一个名为 'Lock Speed' 的滑动条；瞄准速度模块
     # 创建一个Frame来包含OptionMenu和其左边的Label
-    LookSpeed_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    LookSpeed_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     LookSpeed_frame.grid(row=6, column=0, sticky='w', pady=2)  # 使用grid布局并靠左对齐
     # 一个Label，显示文字"LockSpeed:"
     LookSpeed_label_0 = ctk.CTkLabel(LookSpeed_frame, text="LockSpeed:")
@@ -1160,7 +1160,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     closest_mouse_dist_variable = tk.StringVar()
     closest_mouse_dist_variable.set(str(closest_mouse_dist))
     # 2创建一个Frame来包含OptionMenu和其左边的Label
-    closest_mouse_dist_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    closest_mouse_dist_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     closest_mouse_dist_frame.grid(
         row=7, column=0, sticky='w', pady=2)  # 使用grid布局并靠左对齐
     # 添加一个Label
@@ -1186,7 +1186,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
         ban_closest_mouse_dist_text.grid(row=0, column=3)  # 行号
 
     # 创建新的Frame部件以容纳标签和OptionMenu
-    frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     frame.grid(row=8, column=0, sticky='w', pady=5)  # frame在root窗口中的位置
     # 创建一个标签文本并将其插入frame中
     lbl = ctk.CTkLabel(frame, text="鼠标加速方法:")
@@ -1201,7 +1201,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     method_of_prediction_menu.grid(row=0, column=1)  # OptionMenu在frame部件中的位置
 
     # 创建新的Frame部件以容纳标签和OptionMenu
-    mouseMove_frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    mouseMove_frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     mouseMove_frame.grid(row=9, column=0, sticky='w',
                          pady=5)  # frame在root窗口中的位置
     # 创建一个标签文本并将其插入frame中
@@ -1217,7 +1217,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     mouseMove_menu.grid(row=0, column=1)  # OptionMenu在frame部件中的位置
 
     # 创建新的Frame部件以容纳标签和OptionMenu
-    predict_model_frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    predict_model_frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     predict_model_frame.grid(
         row=10, column=0, sticky='w', pady=5)  # frame在root窗口中的位置
     # 创建一个标签文本并将其插入frame中
@@ -1233,7 +1233,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     predict_model_menu.grid(row=0, column=1)  # OptionMenu在frame部件中的位置
 
     # 创建一个名为 '自动扳机' 的复选框
-    automatic_Trigger_frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    automatic_Trigger_frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     automatic_Trigger_frame.grid(row=11, column=0, sticky='w', pady=5)
     automatic_Trigger_var = ctk.BooleanVar(value=automatic_Trigger)
     automatic_Trigger_check = ctk.CTkCheckBox(automatic_Trigger_frame, text='自动扳机', variable=automatic_Trigger_var,
@@ -1241,7 +1241,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
     automatic_Trigger_check.grid(row=0, column=0)  # 使用grid布局并靠左对齐
 
     # 创建一个名为 '辅助压枪' 的复选框
-    recoil_frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    recoil_frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     recoil_frame.grid(row=12, column=0, sticky='w', pady=5)
     recoil_var = ctk.BooleanVar(value=recoil_switch)
     recoil_check = ctk.CTkCheckBox(
@@ -1255,7 +1255,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
                            padx=(130, 0), pady=(0, 0))
 
     # 创建一个名为 '平滑瞄准' 的复选框
-    smooth_aiming_frame = ctk.CTkLabel(tab_view.tab("基础设置"))
+    smooth_aiming_frame = ctk.CTkLabel(tab_view.tab("Nyx Core Settings (基礎設定)"))
     smooth_aiming_frame.grid(row=13, column=0, sticky='w', pady=5)
     smooth_aiming_var = ctk.BooleanVar(value=mouse_movement_smoothing_switch)
     smooth_aiming_check = ctk.CTkCheckBox(
@@ -1269,7 +1269,7 @@ def create_gui_tkinter():  # 软件主题GUI界面
         row=0, column=2, sticky="n", padx=(130, 0), pady=(0, 0))
 
     # 2创建一个Frame来包含OptionMenu和其左边的Label-
-    message_text_frame = ctk.CTkFrame(tab_view.tab("基础设置"))
+    message_text_frame = ctk.CTkFrame(tab_view.tab("Nyx Core Settings (基礎設定)"))
     message_text_frame.grid(row=14, column=0, sticky='w',
                             pady=2)  # 使用grid布局并靠左对齐
     # 创建Label
