@@ -1,54 +1,36 @@
-# 🌙 Nyx-Core: Advanced AI Vision Engine
+# Nyx-Core — YOLO 即時視覺閱讀與重構實驗
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![AI Engine](https://img.shields.io/badge/AI-YOLOv8%20|%20v10-orange.svg)](https://github.com/ultralytics/ultralytics)
+**這是保留技術學習痕跡的歷史衍生專案：用來理解螢幕擷取、YOLO、TensorRT、GUI 與 input adapter 如何串成即時資料流。**
 
-**Nyx-Core** is a next-generation AI-powered object detection and computer vision integration framework. Named after the goddess of night, Nyx-Core operates silently and precisely in the background, providing real-time visual analysis and automation logic.
+> Historical derivative study of a Windows YOLO pipeline. Kept public for technical reading and provenance, not presented as an independently authored system.
 
-[Features](#-features) | [Quick Start](#-quick-start) | [中文說明](#-中文說明)
+## Provenance 與本人貢獻
 
----
+這個 repo 保留了 `Passer1072/RookieAI_yolov8` 的上游 commit history。GitHub 顯示的主要 contributors 是 Passer1072 與 molanp，不是 AI agent 帳號。
 
-## ✨ Features
-- **Multi-Engine Support**: Seamlessly switch between `.pt` (PyTorch), `.engine` (TensorRT), and `.onnx` models.
-- **Advanced GUI**: Intuitive control panel powered by CustomTkinter for real-time parameter tuning.
-- **Ultra-Low Latency**: Optimized threading architecture for high-speed detection (FPS optimized).
-- **Stealth Integration**: Built-in support for specialized mouse control drivers (Logitech/Arduino).
-- **Customizable Logic**: Features like recoil compensation, prediction algorithms, and dynamic aim offsets.
+KJyang 在目前歷史中可驗證的改動有限：
 
-## 🚀 Quick Start
+- 將 `RookieAI_YOLOv8.py` 重命名為 `Nyx_Core.py`。
+- 調整部分公告 URL、GUI tab 名稱與 README 包裝。
+- 沒有證據支持「整體架構與整合由本人獨立完成」，因此不這樣宣稱。
 
-### 1. Prerequisites
-- **NVIDIA GPU** (Recommended for TensorRT acceleration)
-- **CUDA 11.8+** & **cuDNN**
-- **Python 3.9+**
+![Nyx-Core data flow](assets/architecture.png)
 
-### 2. Installation
-```bash
-git clone https://github.com/KJyang-0114/Nyx-Core.git
-cd Nyx-Core
-pip install -r requirements.txt
-```
+## 技術閱讀重點
 
-### 3. Launch
-```bash
-python RookieAI_YOLOv8.py
-```
+- Windows 螢幕擷取：DXcam / MSS。
+- Inference：YOLO `.pt`、ONNX / TensorRT `.engine`。
+- 後處理：confidence、class、bounding box、target offset。
+- 狀態與 UI：CustomTkinter 參數面板、JSON settings。
+- Input adapter：win32、mouse library、Logitech DLL。
 
----
+## 技術與產品反思
 
-## 🏮 中文說明
-**Nyx-Core** 是一款基於 YOLO 系列開發的高階 AI 視覺整合引擎。
-- **極致效能**：支援 TensorRT 硬體加速，實現毫秒級偵測延遲。
-- **專業介面**：全自定義 GUI 控制面板，支援即時調整參數。
-- **隱蔽性設計**：整合滑鼠驅動控制介面，提升自動化穩定性。
-- **全方位支援**：內建預測演算、壓槍補償與多目標追蹤。
+1. **可運行不等於可交付。** Repo 含巨大 model、installer、DLL 與環境檔，重現性與 supply-chain 邊界不夠清楚。
+2. **即時系統需要可量測指標。** 應分開 capture latency、inference latency、post-processing latency 與 input latency，不用「毫秒級」籠統宣稱。
+3. **來源比包裝重要。** 衍生專案必須保留上游作者、license 與本人 diff，否則 contributor 頁會直接暴露矛盾。
+4. **輸入自動化具有濫用風險。** 本 repo 保留既有技術證據，不將線上競技優勢當成作品成效。
 
----
+## 狀態
 
-## 📜 Disclaimer
-This project is for educational and research purposes only. The developers are not responsible for any misuse. Please follow the laws and terms of service of any third-party software you interact with.
-
-## 👥 Authors
-Developed by **Nyx Project**.
+**歷史技術學習檔案。** Windows + NVIDIA 環境依賴高；本次沒有在 macOS 上偽造執行結果。原始介面圖保留在 `images/`。
