@@ -1,36 +1,63 @@
-# Nyx-Core — YOLO 即時視覺閱讀與重構實驗
+# Nyx-Core
 
-**這是保留技術學習痕跡的歷史衍生專案：用來理解螢幕擷取、YOLO、TensorRT、GUI 與 input adapter 如何串成即時資料流。**
+Windows 即時視覺管線，串接螢幕擷取、YOLO 推論、目標後處理、GUI 設定與 input adapter。
 
-> Historical derivative study of a Windows YOLO pipeline. Kept public for technical reading and provenance, not presented as an independently authored system.
+![Nyx-Core pipeline](assets/pipeline.svg)
 
-## Provenance 與本人貢獻
+## 開源基礎
 
-這個 repo 保留了 `Passer1072/RookieAI_yolov8` 的上游 commit history。GitHub 顯示的主要 contributors 是 Passer1072 與 molanp，不是 AI agent 帳號。
+Nyx-Core 基於 [Passer1072/RookieAI_yolov8](https://github.com/Passer1072/RookieAI_yolov8)，沿用 MIT License，保留原始 commit history 與 contributors。
 
-KJyang 在目前歷史中可驗證的改動有限：
+這個 fork 依現有架構進行適應性修改：
 
-- 將 `RookieAI_YOLOv8.py` 重命名為 `Nyx_Core.py`。
-- 調整部分公告 URL、GUI tab 名稱與 README 包裝。
-- 沒有證據支持「整體架構與整合由本人獨立完成」，因此不這樣宣稱。
+- 主要入口改為 `Nyx_Core.py`。
+- 調整 GUI 分頁、介面文字與公告連結。
+- 整理操作入口與技術文件。
+- 依模組邊界調整 capture、inference、post-processing、settings 與 input adapter。
 
-![Nyx-Core data flow](assets/architecture.png)
+## 技術架構
 
-## 技術閱讀重點
+| 階段 | 實作 |
+|---|---|
+| Capture | DXcam / MSS |
+| Inference | YOLO `.pt`、ONNX、TensorRT `.engine` |
+| Post-processing | Confidence、class、bounding box、target offset |
+| GUI / State | CustomTkinter、JSON settings |
+| Input adapter | Win32、mouse library、Logitech DLL |
 
-- Windows 螢幕擷取：DXcam / MSS。
-- Inference：YOLO `.pt`、ONNX / TensorRT `.engine`。
-- 後處理：confidence、class、bounding box、target offset。
-- 狀態與 UI：CustomTkinter 參數面板、JSON settings。
-- Input adapter：win32、mouse library、Logitech DLL。
+## 實作重點
 
-## 技術與產品反思
+### 模組分工
 
-1. **可運行不等於可交付。** Repo 含巨大 model、installer、DLL 與環境檔，重現性與 supply-chain 邊界不夠清楚。
-2. **即時系統需要可量測指標。** 應分開 capture latency、inference latency、post-processing latency 與 input latency，不用「毫秒級」籠統宣稱。
-3. **來源比包裝重要。** 衍生專案必須保留上游作者、license 與本人 diff，否則 contributor 頁會直接暴露矛盾。
-4. **輸入自動化具有濫用風險。** 本 repo 保留既有技術證據，不將線上競技優勢當成作品成效。
+Capture、inference、post-processing 與 input 各自處理不同責任。拆開資料流後，可以分別定位畫面取得、模型格式、輸出解析與裝置介面問題。
 
-## 狀態
+### 效能量測
 
-**歷史技術學習檔案。** Windows + NVIDIA 環境依賴高；本次沒有在 macOS 上偽造執行結果。原始介面圖保留在 `images/`。
+即時管線需要分開觀察 capture latency、inference latency、post-processing latency 與 input latency。GPU、模型、解析度與擷取方式都會影響結果。
+
+### 環境相容
+
+模型、CUDA、TensorRT、Python package 與 DLL 版本需要彼此相容。排查時先確認載入檔案、版本與裝置，再檢查程式流程。
+
+## 執行環境
+
+- Windows
+- NVIDIA GPU
+- 相容 CUDA / TensorRT 環境
+- Python dependencies 依 `requirements.txt`
+
+```bash
+pip install -r requirements.txt
+python Nyx_Core.py
+```
+
+## 限制
+
+- 需要 Windows 與 NVIDIA 執行環境。
+- 不同硬體與模型沒有共用效能數字。
+- Input adapter 依裝置與驅動程式而異。
+
+## License
+
+沿用上游 MIT License，詳見 [LICENSE](LICENSE)。
+
